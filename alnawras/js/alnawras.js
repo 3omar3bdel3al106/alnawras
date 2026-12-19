@@ -21,9 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ===== Highlight current page in menu ===== */
-  const page = location.pathname.split('/').pop() || 'index.html';
+  const clean = p => (p.split('/').pop().split('#')[0].replace(/\.html$/, '') || 'index');
+  const page = clean(location.pathname);
   document.querySelectorAll('.nav-link').forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === page);
+    const href = link.getAttribute('href');
+    link.classList.toggle('active', clean(href === './' ? 'index' : href) === page);
   });
 
   /* ===== Images: keep the placeholder if a photo is missing ===== */
